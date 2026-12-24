@@ -12,7 +12,6 @@
 
 @font-face{font-family:Urbanist;font-weight:300 600;font-display:swap;src:url(fonts/urbanist-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+20A0-20AB,U+20AD-20C4}
 @font-face{font-family:Urbanist;font-weight:300 600;font-display:swap;src:url(fonts/urbanist-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2122}
-@font-face{font-family:"Tamil Letters";font-weight:700;font-display:swap;src:url(fonts/tamil-letters.woff2) format("woff2")}
 
 :root{
   --ink:#121212; --soft:#484848; --line:#e6e4e1; --grey:#f8f8f7;
@@ -129,7 +128,7 @@ section{padding-block:var(--pad)}
 .sheet ul{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px}
 .sheet li{display:flex;gap:16px;align-items:flex-start;line-height:1.45}
 .sheet li b{font:700 24px/1.1 var(--serif)}
-.sheet li:last-child{grid-column:1/-1;background:#fff;border-radius:20px;padding:16px 20px;align-items:center}
+.sheet li:last-child{grid-column:1/-1;background:#fff;border-radius:20px;padding:16px 20px;align-items:center;justify-content:center}
 .sheet li:last-child .dot{background:var(--aqua)}
 
 /* tools */
@@ -196,10 +195,6 @@ footer{position:relative;margin-top:clamp(56px,7vw,96px);height:25vw;text-align:
 #make{position:relative;isolation:isolate}
 .deco{position:absolute;z-index:-1;left:50%;top:0;width:calc(100vw - 16px);height:100%;transform:translateX(-50%);fill:none;stroke:#6f7f8c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.17;pointer-events:none}
 
-/* finished video highlight */
-.sheet li:last-child{border:2px solid var(--ink);box-shadow:0 0 0 6px rgba(255,255,255,.55),0 18px 30px -14px rgba(18,18,18,.4)}
-.sheet li:last-child .dot{background:var(--sage)}
-
 .say{display:inline-flex;gap:16px}
 .claude{width:52px;height:52px;fill:#d97757;flex:none}
 
@@ -210,14 +205,10 @@ footer{position:relative;margin-top:clamp(56px,7vw,96px);height:25vw;text-align:
 .steps li:nth-child(even) .pin{animation-delay:-1.6s}
 @keyframes bob{to{transform:translateY(-7px) rotate(6deg)}}
 
-/* letters behind the language line */
-.band{position:relative;overflow:hidden;isolation:isolate}
-.band p{position:relative}
-.glyphs i{position:absolute;z-index:-1;font:700 var(--s)/1 var(--serif);font-family:"Cormorant Garamond","Tamil Letters",serif;font-style:normal;color:var(--ink);opacity:.085;transform:rotate(var(--r));letter-spacing:0;user-select:none}
-
-/* people */
-.arc .head{width:136px;height:136px;overflow:hidden}
-.person{width:100%;height:100%;display:block}
+/* illustrations */
+.arc{gap:16px}
+.art{width:100%;aspect-ratio:1;margin-bottom:18px;padding:16px;border-radius:24px;background:#fff;box-shadow:0 16px 28px -16px rgba(70,50,60,.3)}
+.art img{display:block;width:100%;height:100%;object-fit:contain}
 
 @media(max-width:1080px){.nav{grid-template-columns:1fr auto}.nav nav{display:none}.float{display:none}}
 @media(max-width:900px){
@@ -248,11 +239,10 @@ footer{position:relative;margin-top:clamp(56px,7vw,96px);height:25vw;text-align:
   .offer{padding:12px;border-radius:28px;gap:10px}.ticket{padding:28px 18px}.ticket h3{font-size:27px}.get{padding:6px 10px 12px}.get .btn{width:100%}.extra{padding:22px 20px}
   .faq details{padding:0 20px}.faq details p{padding-right:0}.faq summary{font-size:24px}
 }
-@media(max-width:900px){.arc li:nth-child(n){grid-template-columns:96px 1fr}.arc .head{width:96px;height:96px}}
+@media(max-width:900px){.arc li:nth-child(n){grid-template-columns:128px 1fr}.art{margin:0;padding:10px;border-radius:18px}}
 @media(max-width:680px){
   .parts span b{font-size:12.5px;top:calc(100% + 18px)}
   .pin{width:46px;height:46px;right:-6px;top:-18px}
-  .glyphs i{font-size:calc(var(--s)*.55)}
   .claude{width:42px;height:42px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -373,17 +363,17 @@ footer{position:relative;margin-top:clamp(56px,7vw,96px);height:25vw;text-align:
       <li><div><h3>Your video is ready.</h3><p>You get your finished animated video, ready to share on WhatsApp, Instagram, YouTube or your website.</p></div><span class="pin" aria-hidden="true"><svg class="icon"><use href="#i-share"/></svg></span></li>
     </ol>
   </div>
-  <div class="band"><span class="glyphs" aria-hidden="true"><i style="left:5%;top:14%;--r:-14deg;--s:120px">அ</i><i style="left:16%;top:62%;--r:10deg;--s:92px">A</i><i style="left:27%;top:8%;--r:8deg;--s:66px">த</i><i style="left:85%;top:10%;--r:12deg;--s:104px">மி</i><i style="left:77%;top:66%;--r:-10deg;--s:100px">B</i><i style="left:93%;top:58%;--r:8deg;--s:90px">ழ்</i><i style="left:69%;top:4%;--r:14deg;--s:74px">e</i><i style="left:38%;top:72%;--r:-8deg;--s:70px">ஆ</i><i style="left:59%;top:70%;--r:8deg;--s:86px">a</i><i style="left:48%;top:0%;--r:-6deg;--s:54px">க</i></span><p>Get your video in Tamil or English, with a natural voiceover and matching captions.</p></div>
+  <p class="band">Get your video in Tamil or English, with a natural voiceover and matching captions.</p>
 </section>
 
 <section class="grey" id="who"><div class="wrap center">
   <h2>For businesses that want to explain things simply</h2>
   <ul class="arc">
-    <li><div class="head green"><svg class="person" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 102c2-24 16-34 36-34s34 10 36 34z" fill="#fff"/><path d="M43 56h14v14q-7 7-14 0z" fill="#c98b63"/><circle cx="50" cy="42" r="19" fill="#c98b63"/><path d="M30 42c-2-16 8-24 21-24s22 7 20 23c-6-2-9-7-10-11-7 7-19 10-31 12z" fill="#2b2220"/><g fill="#161616"><circle cx="43" cy="44" r="2.2"/><circle cx="57" cy="44" r="2.2"/></g><path d="M44 51q6 5 12 0" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round"/><path d="M38 74h24l4 28H34z" fill="#e8791c"/><path d="M38 74l-4-6M62 74l4-6" fill="none" stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="62" y="72" width="24" height="18" rx="3" fill="#fff"/><path d="M62 79h24M69 90v-6h6v6" fill="none"/></g></svg></div><span>Business owners who want to make their own promotional videos</span></li>
-    <li><div class="head coral"><svg class="person" viewBox="0 0 100 100" aria-hidden="true"><path d="M29 40c-6 20-2 30 8 30h26c10 0 14-10 8-30z" fill="#2b2220"/><path d="M14 102c2-24 16-34 36-34s34 10 36 34z" fill="#3b4a6b"/><path d="M43 56h14v14q-7 7-14 0z" fill="#e0a97f"/><circle cx="50" cy="42" r="19" fill="#e0a97f"/><path d="M31 46c-6-22 6-30 19-30s25 8 19 30c-2-10-5-14-7-18-6 5-19 8-28 7z" fill="#2b2220"/><g fill="#161616"><circle cx="43" cy="44" r="2.2"/><circle cx="57" cy="44" r="2.2"/></g><path d="M44 51q6 5 12 0" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round"/><g stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M24 78l14-6 14 6v16l-14 6-14-6z" fill="#fbdca0"/><path d="M24 78l14 6 14-6M38 84v16" fill="none"/><circle cx="80" cy="22" r="8" fill="#ffd34d"/><path d="M77 33h6" fill="none"/></g></svg></div><span>Founders with a product that’s easier to show than describe</span></li>
-    <li><div class="head yellow"><svg class="person" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 102c2-24 16-34 36-34s34 10 36 34z" fill="#2f7d6b"/><path d="M43 56h14v14q-7 7-14 0z" fill="#a86b45"/><circle cx="50" cy="42" r="19" fill="#a86b45"/><path d="M30 40c0-16 9-23 20-23s21 7 20 23c-8-3-12-8-13-11-7 6-17 9-27 11z" fill="#2b2220"/><g fill="#161616"><circle cx="43" cy="44" r="2.2"/><circle cx="57" cy="44" r="2.2"/></g><path d="M44 51q6 5 12 0" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round"/><path d="M29 44c-2-36 44-36 42 0M70 48q0 12-16 12" fill="none" stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><g fill="#161616"><rect x="25" y="39" width="8" height="13" rx="4"/><rect x="67" y="39" width="8" height="13" rx="4"/><circle cx="53" cy="60" r="3"/></g></svg></div><span>Service businesses that want customers to understand how they work</span></li>
-    <li><div class="head blue"><svg class="person" viewBox="0 0 100 100" aria-hidden="true"><path d="M14 102c2-24 16-34 36-34s34 10 36 34z" fill="#4b4b55"/><path d="M43 56h14v14q-7 7-14 0z" fill="#d99c74"/><circle cx="50" cy="42" r="19" fill="#d99c74"/><path d="M31 38c-1-14 9-21 20-21 12 0 20 8 19 21-5-2-7-5-8-9-8 4-20 4-31 9z" fill="#2b2220"/><g fill="#161616"><circle cx="43" cy="44" r="2.2"/><circle cx="57" cy="44" r="2.2"/></g><path d="M44 51q6 5 12 0" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="43" cy="44" r="6"/><circle cx="57" cy="44" r="6"/><path d="M49 43h2"/></g><path d="M42 70l8 6 8-6-4 9 3 20-7 6-7-6 3-20z" fill="#fff"/><path d="M50 76l-4 20 4 4 4-4z" fill="#e8791c"/><g stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M66 8h22a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H76l-7 7v-7h-3a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#fff"/><path d="M70 17h14" fill="none"/></g></svg></div><span>Consultants and coaches who want to turn an idea into a short story</span></li>
-    <li><div class="head"><svg class="person" viewBox="0 0 100 100" aria-hidden="true"><circle cx="68" cy="22" r="10" fill="#2b2220"/><path d="M14 102c2-24 16-34 36-34s34 10 36 34z" fill="#e0607e"/><path d="M43 56h14v14q-7 7-14 0z" fill="#edb892"/><circle cx="50" cy="42" r="19" fill="#edb892"/><path d="M30 44c-4-18 6-28 20-28s23 10 20 28c-3-8-4-12-7-16-9 6-22 8-30 5z" fill="#2b2220"/><g fill="#161616"><circle cx="43" cy="44" r="2.2"/><circle cx="57" cy="44" r="2.2"/></g><path d="M44 51q6 5 12 0" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round"/><g stroke="#161616" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M62 74l24-14v32l-24-10z" fill="#fff"/><rect x="54" y="73" width="10" height="11" rx="2" fill="#e8791c"/><path d="M60 84l3 11h6l-2-11M91 66l5-3M92 76h6M91 86l5 3" fill="none"/></g></svg></div><span>Marketing teams that want animated videos without learning editing software</span></li>
+    <li><div class="art"><img src="illustrations/business-owner.svg" alt=""></div><span>Business owners who want to make their own promotional videos</span></li>
+    <li><div class="art"><img src="illustrations/founder.svg" alt=""></div><span>Founders with a product that’s easier to show than describe</span></li>
+    <li><div class="art"><img src="illustrations/service.svg" alt=""></div><span>Service businesses that want customers to understand how they work</span></li>
+    <li><div class="art"><img src="illustrations/coach.svg" alt=""></div><span>Consultants and coaches who want to turn an idea into a short story</span></li>
+    <li><div class="art"><img src="illustrations/marketing.svg" alt=""></div><span>Marketing teams that want animated videos without learning editing software</span></li>
   </ul>
 </div></section>
 
