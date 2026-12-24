@@ -98,12 +98,16 @@ section{padding-block:var(--pad)}
 @keyframes deal{from{transform:translateX(var(--from)) rotate(0)}}
 
 /* problem */
-.parts{--u:1px;position:relative;height:calc(330*var(--u));width:calc(460*var(--u));margin:20px auto -30px}
-.parts::before{content:"";position:absolute;inset:50% 0 auto;height:calc(100*var(--u));margin-top:calc(-50*var(--u));border-radius:99px;background:linear-gradient(160deg,#4a4a4a,#1b1b1b 42%,#0c0c0c);box-shadow:14px 26px 34px -10px rgba(18,18,18,.35);transition:opacity .5s .35s,transform .6s .35s cubic-bezier(.2,.9,.25,1)}
-.parts span{position:absolute;top:50%;left:calc(14*var(--u) + var(--i)*89*var(--u));width:calc(76*var(--u));height:calc(76*var(--u));margin-top:calc(-38*var(--u));border-radius:50%;display:grid;place-items:center;transition:transform 1s cubic-bezier(.3,1.1,.4,1)}
+.parts{position:relative;isolation:isolate;display:flex;justify-content:center;gap:28px;width:fit-content;margin:64px auto 0;padding:32px 40px 26px}
+.parts::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:56px;background:linear-gradient(160deg,#4a4a4a,#1b1b1b 42%,#0c0c0c);box-shadow:14px 26px 34px -10px rgba(18,18,18,.35);transition:opacity .5s .35s,transform .6s .35s cubic-bezier(.2,.9,.25,1)}
+.parts span{display:grid;justify-items:center;gap:14px;width:104px;transition:transform 1s cubic-bezier(.3,1.1,.4,1)}
+.parts i{width:104px;height:104px;border-radius:50%;background:var(--c);display:grid;place-items:center;color:var(--ink)}
+.parts .icon{width:44px;height:44px}
+.parts b{font:600 19px/1.2 var(--sans);color:#fff;white-space:nowrap}
 .parts.apart::before{opacity:0;transform:scaleX(.6)}
-.parts.apart span{transform:translate(calc(var(--x)*var(--u)),calc(var(--y)*var(--u))) rotate(var(--a))}
-.parts .icon{width:42%;height:42%}
+.parts.apart span{transform:translate(calc(var(--x)*1px),calc(var(--y)*1px)) rotate(var(--a))}
+.parts.apart b{color:var(--ink)}
+.parts b{transition:color .5s .35s}
 
 /* ideas */
 .mist{background:var(--mist);--tick:#a3be6d}.peach{background:var(--peach)}.sky{background:var(--sky);--tick:#3f66d8}.lilac{background:var(--lilac);--tick:#8c75dc}
@@ -128,7 +132,7 @@ section{padding-block:var(--pad)}
 .sheet ul{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px}
 .sheet li{display:flex;gap:16px;align-items:flex-start;line-height:1.45}
 .sheet li b{font:700 24px/1.1 var(--serif)}
-.sheet li:last-child{grid-column:1/-1;background:#fff;border-radius:20px;padding:16px 20px;align-items:center;justify-content:center}
+.sheet li:last-child{grid-column:1/-1;justify-self:center;padding-inline:20px 34px!important;background:#fff;border-radius:20px;padding:16px 20px;align-items:center;justify-content:center}
 .sheet li:last-child .dot{background:var(--aqua)}
 
 /* tools */
@@ -187,10 +191,6 @@ section{padding-block:var(--pad)}
 .final .lead{color:#333}
 footer{position:relative;margin-top:clamp(56px,7vw,96px);height:25vw;text-align:center}
 
-/* captions under the parts */
-.parts span b{position:absolute;top:calc(100% + 24px);left:50%;transform:translateX(-50%);font:400 16px/1 var(--sans);color:var(--ink);white-space:nowrap;transition:opacity .4s .6s}
-.parts.apart span b{opacity:0;transition:none}
-
 /* drawings behind ideas */
 #make{position:relative;isolation:isolate}
 .deco{position:absolute;z-index:-1;left:50%;top:0;width:calc(100vw - 16px);height:100%;transform:translateX(-50%);fill:none;stroke:#6f7f8c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.17;pointer-events:none}
@@ -203,12 +203,14 @@ footer{position:relative;margin-top:clamp(56px,7vw,96px);height:25vw;text-align:
 .steps li{position:relative}
 .pin{position:absolute;top:-16px;right:-12px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 14px 24px -10px rgba(60,50,40,.35);animation:bob 3.2s ease-in-out infinite alternate}
 .steps li:nth-child(even) .pin{animation-delay:-1.6s}
+.pin{transition:background .35s,color .35s,box-shadow .35s}
+.steps li.on .pin{background:var(--ink);color:#fff;box-shadow:0 0 0 6px rgba(18,18,18,.12),0 16px 26px -8px rgba(18,18,18,.5)}
 @keyframes bob{to{transform:translateY(-7px) rotate(6deg)}}
 
 /* illustrations */
 .arc{gap:16px}
-.art{width:100%;aspect-ratio:1;margin-bottom:18px;padding:16px;border-radius:24px;background:#fff;box-shadow:0 16px 28px -16px rgba(70,50,60,.3)}
-.art img{display:block;width:100%;height:100%;object-fit:contain}
+.art{width:100%;aspect-ratio:1;margin-bottom:18px;overflow:hidden;border:4px solid #fff;border-radius:24px;background:#fdf0f0;box-shadow:0 16px 28px -16px rgba(70,50,60,.3)}
+.art img{display:block;width:100%;height:100%;object-fit:cover}
 
 @media(max-width:1080px){.nav{grid-template-columns:1fr auto}.nav nav{display:none}.float{display:none}}
 @media(max-width:900px){
@@ -229,7 +231,6 @@ footer{position:relative;margin-top:clamp(56px,7vw,96px);height:25vw;text-align:
   .top .sub{font-size:18px}
   .fan{margin-top:44px}.fan .reel{border-radius:16px;outline-width:3px}
   .fan .play{left:9px;top:9px;width:36px;height:24px}.slot:nth-child(3) .play{right:9px}
-  .parts{--u:.7px}
   .ideas tbody tr{padding:18px 16px 22px}.ideas .name{font-size:24px}.ideas td{font-size:16px}
   .sheet{padding:48px 20px 20px}.sheet ul{grid-template-columns:1fr;gap:20px}.label{font-size:23px;padding:12px 24px 14px}
   .sheet li:last-child{padding:14px}
@@ -239,9 +240,9 @@ footer{position:relative;margin-top:clamp(56px,7vw,96px);height:25vw;text-align:
   .offer{padding:12px;border-radius:28px;gap:10px}.ticket{padding:28px 18px}.ticket h3{font-size:27px}.get{padding:6px 10px 12px}.get .btn{width:100%}.extra{padding:22px 20px}
   .faq details{padding:0 20px}.faq details p{padding-right:0}.faq summary{font-size:24px}
 }
-@media(max-width:900px){.arc li:nth-child(n){grid-template-columns:128px 1fr}.art{margin:0;padding:10px;border-radius:18px}}
+@media(max-width:900px){.arc li:nth-child(n){grid-template-columns:128px 1fr}.art{margin:0;border-radius:18px}}
 @media(max-width:680px){
-  .parts span b{font-size:12.5px;top:calc(100% + 18px)}
+  .parts{gap:4px;width:100%;padding:20px 8px 16px;margin-top:44px}.parts::before{border-radius:32px}.parts span{width:20%;gap:10px}.parts i{width:54px;height:54px}.parts .icon{width:24px;height:24px}.parts b{font-size:13px}
   .pin{width:46px;height:46px;right:-6px;top:-18px}
   .claude{width:42px;height:42px}
 }
@@ -304,7 +305,7 @@ footer{position:relative;margin-top:clamp(56px,7vw,96px);height:25vw;text-align:
   <h2>You can picture the video. Getting it made is harder.</h2>
   <p class="lead">An animated video needs an idea, a script, animation, a voice and captions. Doing it all yourself means learning several tools and fitting the parts together.</p>
   <p class="lead">With this playbook, you only talk about your business. It creates the video in Claude and checks with you at every important step.</p>
-  <div class="parts"><span style="--i:0;--x:36;--y:-104;--a:-16deg;background:var(--butter)"><svg class="icon"><use href="#i-idea"/></svg><b>Idea</b></span><span style="--i:1;--x:-70;--y:70;--a:22deg;background:var(--sage)"><svg class="icon"><use href="#i-script"/></svg><b>Script</b></span><span style="--i:2;--x:14;--y:-24;--a:-9deg;background:var(--pink)"><svg class="icon"><use href="#i-motion"/></svg><b>Animation</b></span><span style="--i:3;--x:22;--y:104;--a:18deg;background:var(--aqua)"><svg class="icon"><use href="#i-voice"/></svg><b>Voice</b></span><span style="--i:4;--x:-6;--y:-86;--a:-24deg;background:var(--lav)"><svg class="icon"><use href="#i-caption"/></svg><b>Caption</b></span></div>
+  <div class="parts"><span style="--x:36;--y:-104;--a:-16deg;--c:var(--butter)"><i><svg class="icon"><use href="#i-idea"/></svg></i><b>Idea</b></span><span style="--x:-70;--y:70;--a:22deg;--c:var(--sage)"><i><svg class="icon"><use href="#i-script"/></svg></i><b>Script</b></span><span style="--x:14;--y:-24;--a:-9deg;--c:var(--pink)"><i><svg class="icon"><use href="#i-motion"/></svg></i><b>Animation</b></span><span style="--x:22;--y:104;--a:18deg;--c:var(--aqua)"><i><svg class="icon"><use href="#i-voice"/></svg></i><b>Voice</b></span><span style="--x:-6;--y:-86;--a:-24deg;--c:var(--lav)"><i><svg class="icon"><use href="#i-caption"/></svg></i><b>Caption</b></span></div>
 </section>
 
 <section class="wrap" id="make" style="padding-top:0">
@@ -369,11 +370,11 @@ footer{position:relative;margin-top:clamp(56px,7vw,96px);height:25vw;text-align:
 <section class="grey" id="who"><div class="wrap center">
   <h2>For businesses that want to explain things simply</h2>
   <ul class="arc">
-    <li><div class="art"><img src="illustrations/business-owner.svg" alt=""></div><span>Business owners who want to make their own promotional videos</span></li>
-    <li><div class="art"><img src="illustrations/founder.svg" alt=""></div><span>Founders with a product that’s easier to show than describe</span></li>
-    <li><div class="art"><img src="illustrations/service.svg" alt=""></div><span>Service businesses that want customers to understand how they work</span></li>
-    <li><div class="art"><img src="illustrations/coach.svg" alt=""></div><span>Consultants and coaches who want to turn an idea into a short story</span></li>
-    <li><div class="art"><img src="illustrations/marketing.svg" alt=""></div><span>Marketing teams that want animated videos without learning editing software</span></li>
+    <li><div class="art"><img src="illustrations/business-owner.jpg" alt=""></div><span>Business owners who want to make their own promotional videos</span></li>
+    <li><div class="art"><img src="illustrations/founder.jpg" alt=""></div><span>Founders with a product that’s easier to show than describe</span></li>
+    <li><div class="art"><img src="illustrations/service.jpg" alt=""></div><span>Service businesses that want customers to understand how they work</span></li>
+    <li><div class="art"><img src="illustrations/coach.jpg" alt=""></div><span>Consultants and coaches who want to turn an idea into a short story</span></li>
+    <li><div class="art"><img src="illustrations/marketing.jpg" alt=""></div><span>Marketing teams that want animated videos without learning editing software</span></li>
   </ul>
 </div></section>
 
@@ -454,6 +455,17 @@ if (!calm && "IntersectionObserver" in window) {
     if (e[0].isIntersecting) { setTimeout(() => parts.classList.remove("apart"), 700); o.disconnect(); }
   }, { threshold: .7 }).observe(parts);
 }
+
+/* Darken the icon of the step being read */
+const steps = [...document.querySelectorAll(".steps li")];
+const mark = () => {
+  const line = innerHeight * .45, end = steps[steps.length - 1].getBoundingClientRect().bottom;
+  const now = end > innerHeight * .2 ? steps.filter(li => li.getBoundingClientRect().top < line).pop() : null;
+  steps.forEach(li => li.classList.toggle("on", li === now));
+};
+addEventListener("scroll", mark, { passive: true });
+addEventListener("resize", mark);
+mark();
 </script>
 </body>
 </html>
