@@ -61,7 +61,7 @@ section{padding-block:var(--pad)}
 .nav .btn{justify-self:end;min-height:46px;padding:0 22px;font-size:15px}
 .top{position:relative;padding-top:clamp(14px,3vh,34px)}
 .top h1 > span{display:block}
-.top .sub{font-size:20px;margin-top:18px;color:#333}
+.top .sub{font-size:20px;max-width:36em;margin:18px auto 0;color:#333}
 .price{margin-top:6px;font-weight:400}
 .top .btn{margin-top:22px}
 .float{position:absolute;z-index:2;height:50px;padding:0 20px;gap:5px}
@@ -330,10 +330,10 @@ section{padding-block:var(--pad)}
   <div class="top wrap center">
     <div class="float pill sage f1" aria-hidden="true"><i style="--h:10px"></i><i style="--h:20px"></i><i style="--h:13px"></i><i style="--h:24px"></i><i style="--h:16px"></i><i style="--h:22px"></i><i style="--h:9px"></i></div>
     <div class="float pill f2" aria-hidden="true"><span style="background:var(--butter)"><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#grin"/></svg></span><span style="background:var(--pink)"><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#smile"/></svg></span><span style="background:var(--aqua)"><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#talk"/></svg></span></div>
-    <h1><span><span class="sp">Tired</span> of explaining?</span> <span>Let a cartoon do the talking.</span></h1>
-    <p class="sub">A step-by-step playbook for turning your product into a simple animated story.</p>
+    <h1><span><span class="sp">Create</span> animated videos that explain your business</span> <span>without learning animation.</span></h1>
+    <p class="sub">A step-by-step playbook for creating Tamil or English promotional videos with scripts, animation, voiceovers and captions.</p>
     <p class="price">₹499 · AI Animated Video Playbook</p>
-    <a class="btn" data-link="playbook" href="#pricing">Get my playbook</a>
+    <a class="btn" data-link="playbook" href="#pricing">Get Your Playbook - ₹499</a>
   </div>
   <!-- VIDEO PLACEHOLDERS: put a file path in data-video, e.g. data-video="videos/reel-1.mp4" -->
   <div class="fan">
@@ -449,12 +449,16 @@ section{padding-block:var(--pad)}
 <section class="grey" id="faq"><div class="wrap">
   <h2 class="center">FAQ</h2>
   <div class="faq">
-      <details open><summary>What do I get for ₹499?</summary><p>The AI Animated Video Playbook, a ready-made guide that you open in Claude. It asks about your business, then creates your animated video with voiceover and captions.</p></details>
-      <details><summary>Will I get a finished video?</summary><p>Yes. When you run the playbook in Claude and approve each step, it creates a finished MP4 video on your computer.</p></details>
-      <details><summary>Do I need technical or editing skills?</summary><p>No. The playbook only asks about your business.</p></details>
-      <details><summary>Can I ask for changes?</summary><p>Yes. At each approval step, say “Change this” and the playbook updates it.</p></details>
-      <details><summary>Which languages can I use?</summary><p>Tamil or English.</p></details>
-      <details><summary>Do I need to film anything?</summary><p>No. The animation is created for you.</p></details>
+      <details open><summary>What do I get for ₹499?</summary><p>You receive the AI Animated Video Playbook, a ready-made workflow you use in Claude to create animated promotional videos with scripts, voiceovers and captions.</p></details>
+      <details><summary>Is this a finished video or a playbook?</summary><p>₹499 buys the playbook. You use it with your own Claude account to create videos for your business. If you want Webchirpy to handle production, our separate service costs ₹40,000 for 10 promotional videos.</p></details>
+      <details><summary>How does it work?</summary><p>Open the playbook in Claude and answer questions about your business. Follow the workflow to review your script, animation, voiceover and finished video.</p></details>
+      <details><summary>Do I need animation or editing experience?</summary><p>You don’t need animation or editing experience. You will need to complete the initial setup and follow the playbook’s instructions.</p></details>
+      <details><summary>What tools do I need?</summary><p>You need your own Claude account and access to a supported Claude application.</p></details>
+      <details><summary>Which languages are supported?</summary><p>You can create videos in Tamil or English, with voiceovers and matching captions.</p></details>
+      <details><summary>What types of videos can I create?</summary><p>You can create product explainers, service introductions, business introductions and promotional videos for offers or launches.</p></details>
+      <details><summary>Can I request changes while creating my video?</summary><p>Yes. Review each approval stage and ask for changes before continuing.</p></details>
+      <details><summary>How will I receive the playbook?</summary><p>After successful payment through Razorpay, we’ll send the playbook to the email address you provide at checkout.</p></details>
+      <details><summary>What if I have trouble accessing the playbook?</summary><p>Check your spam and promotions folders. If you still cannot find it, contact <a href="mailto:hello@webchirpy.com">hello@webchirpy.com</a> with your payment reference.</p></details>
   </div>
 </div></section>
 
@@ -468,13 +472,11 @@ section{padding-block:var(--pad)}
   </div>
   <footer class="foot">
   <p><b>AI Animated Video Playbook.</b> An independent product, not endorsed by Anthropic. We do not guarantee views or sales.</p>
-  <p class="sup">Support: <a data-support>your support email</a></p>
+  <p class="sup">Support: <a data-support href="mailto:hello@webchirpy.com">hello@webchirpy.com</a></p>
   <nav aria-label="Policies">
     <a data-link="terms">Terms</a>
     <a data-link="privacy">Privacy</a>
-    <a data-link="refunds">Refunds</a>
-    <a data-link="delivery">Delivery</a>
-    <a data-link="contact">Contact</a>
+    <a data-link="contact" href="tel:+919385295862">Contact: +91 93852 95862</a>
   </nav>
 </footer>
 </div>
@@ -488,14 +490,12 @@ const LINKS = {
   service:  "",   // "Make my videos"   -> your WhatsApp / contact / payment link
   terms:    "",   // footer links -> your policy and contact pages
   privacy:  "",
-  refunds:  "",
-  delivery: "",
-  contact:  ""
+  contact:  "tel:+919385295862"
 };
 
 document.querySelectorAll("[data-link]").forEach(a => { const u = LINKS[a.dataset.link]; if (u) a.href = u; });
 
-const SUPPORT = "";   // footer support email
+const SUPPORT = "hello@webchirpy.com";   // footer support email
 if (SUPPORT) { const a = document.querySelector("[data-support]"); a.textContent = SUPPORT; a.href = "mailto:" + SUPPORT; }
 
 /* show the glass bar once the top menu has scrolled away */
