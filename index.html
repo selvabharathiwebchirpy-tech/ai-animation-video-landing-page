@@ -77,16 +77,21 @@ section{padding-block:var(--pad)}
 .ghost{position:absolute;left:50%;bottom:-.17em;transform:translateX(-50%);font:700 24.5vw/.8 var(--serif);letter-spacing:-.05em;color:rgba(86,124,120,.13);white-space:nowrap;pointer-events:none;user-select:none}
 .ghost::before{content:"Playbook"}
 
-/* reel placeholder, 9:16 */
+/* video reels, 9:16 */
 .reel{position:relative;aspect-ratio:9/16;border-radius:24px;overflow:hidden;display:grid;place-items:center;border:2px solid var(--ink);outline:4px solid #fff;box-shadow:0 26px 44px -14px rgba(70,50,60,.4)}
 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.reel .face{width:60%}
+/* full screen: show the whole vertical video instead of cropping it to the screen */
+.reel video:fullscreen{object-fit:contain;background:#000}
+.reel video:-webkit-full-screen{object-fit:contain;background:#000}
 .r1{background:linear-gradient(170deg,#c5e4ea,#f7d3dc)}
 .r2{background:linear-gradient(170deg,#fbc877,#f3a58e)}
 .r3{background:linear-gradient(170deg,#d8d0fa,#c4dca0)}
 .r4{background:linear-gradient(170deg,#fbc0cd,#fbdca0)}
-.play{position:absolute;left:14px;top:14px;height:30px;width:46px;border-radius:99px;background:#fff;display:grid;place-items:center}
+.play{position:absolute;z-index:1;left:14px;top:14px;height:30px;width:46px;border:0;border-radius:99px;background:#fff;display:grid;place-items:center;cursor:pointer}
 .play::after{content:"";margin-left:2px;border:solid transparent;border-width:5.5px 0 5.5px 9px;border-left-color:var(--ink)}
+/* top right once playing, clear of the captions */
+.reel .play.full{left:auto;right:12px}
+.play.full::after{margin:0;width:14px;height:14px;border:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23121212' stroke-width='2'%3E%3Cpath d='M1 5V1h4M9 1h4v4M13 9v4H9M5 13H1V9'/%3E%3C/svg%3E") center/contain no-repeat}
 .face{display:block;overflow:visible}
 .lid{animation:blink 5s infinite;transform-box:fill-box;transform-origin:center}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
@@ -98,6 +103,8 @@ section{padding-block:var(--pad)}
 .slot:nth-child(3) .play{left:auto;right:14px}
 .slot:hover{transform:translateY(-6px) rotate(0);z-index:2}
 @keyframes deal{from{transform:translateX(var(--from)) rotate(0)}}
+/* a playing video stands straight, in front of its neighbours */
+.slot.playing{transform:translateY(-6px) rotate(0);z-index:3}
 
 /* problem */
 .parts{position:relative;isolation:isolate;display:flex;justify-content:center;gap:28px;width:fit-content;margin:64px auto 0;padding:32px 40px 26px}
@@ -138,7 +145,8 @@ section{padding-block:var(--pad)}
 
 /* steps */
 .how-body{display:grid;grid-template-columns:300px 1fr;gap:76px;margin-top:64px;align-items:start}
-.how-body .reel{position:sticky;top:40px;transform:rotate(-4deg);margin:16px 0 0 8px}
+.how-body .reel{position:sticky;top:40px;transform:rotate(-4deg);margin:16px 0 0 8px;transition:transform .35s}
+.how-body .reel.playing{transform:none}
 .steps{counter-reset:s;display:grid;gap:14px}
 .steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;border-radius:24px;padding:26px 30px 28px 26px;background:var(--mist)}
 .steps li:nth-child(2){background:var(--peach)}.steps li:nth-child(3){background:var(--sky)}.steps li:nth-child(4){background:var(--lilac)}.steps li:nth-child(5){background:#f1f6e4}
@@ -338,11 +346,11 @@ section{padding-block:var(--pad)}
     <p class="price">₹499 · AI Animated Video Playbook</p>
     <a class="btn" data-link="playbook" href="#pricing">Get Your Playbook - ₹499</a>
   </div>
-  <!-- VIDEO PLACEHOLDERS: put a file path in data-video, e.g. data-video="videos/reel-1.mp4" -->
+  <!-- VIDEOS: to swap one, change its src and poster -->
   <div class="fan">
-    <div class="slot"><div class="reel r1" data-video=""><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#smile"/></svg><span class="play"></span></div></div>
-    <div class="slot"><div class="reel r2" data-video=""><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#talk"/></svg><span class="play"></span></div></div>
-    <div class="slot"><div class="reel r3" data-video=""><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#look"/></svg><span class="play"></span></div></div>
+    <div class="slot"><div class="reel r1"><video src="videos/amma-maavu.mp4" poster="images/posters/amma-maavu.webp" preload="none" playsinline controls aria-label="Amma Maavu video"></video></div></div>
+    <div class="slot"><div class="reel r2"><video src="videos/murugan-tea-kadai.mp4" poster="images/posters/murugan-tea-kadai.webp" preload="none" playsinline controls aria-label="Murugan Tea Kadai video"></video></div></div>
+    <div class="slot"><div class="reel r3"><video src="videos/tutornest.mp4" poster="images/posters/tutornest.webp" preload="none" playsinline controls aria-label="TutorNest video"></video></div></div>
   </div>
 </div>
 
@@ -411,8 +419,7 @@ section{padding-block:var(--pad)}
     <p class="lead">A playbook is a ready-made guide that makes your animated video for you. You only talk about your business, and it takes care of the rest: the script, the animation, the voiceover and the captions.</p>
   </div>
   <div class="how-body">
-    <!-- VIDEO PLACEHOLDER -->
-    <div class="reel r4" data-video=""><svg class="face" viewBox="0 0 100 70" aria-hidden="true"><use href="#talk"/></svg><span class="play"></span></div>
+    <div class="reel r4"><video src="videos/amma-tiffin.mp4" poster="images/posters/amma-tiffin.webp" preload="none" playsinline controls aria-label="Amma Tiffin video"></video></div>
     <ol class="steps">
       <li><div><h3>Start your playbook.</h3><p>Open your playbook in Claude and press enter. It sets itself up, so there’s nothing to install or learn.</p></div><span class="pin" aria-hidden="true"><svg class="icon"><use href="#i-rocket"/></svg></span></li>
       <li><div><h3>Choose your language and tell us about your business.</h3><p>Pick Tamil or English. Then answer a few simple questions: What does your business do? Who are your customers? What makes you special? What should viewers do after watching? There are no technical questions, and you don’t have to write a script.</p></div><span class="pin" aria-hidden="true"><svg class="icon"><use href="#i-ask"/></svg></span></li>
@@ -505,14 +512,28 @@ const bar = document.querySelector(".bar");
 const showBar = () => bar.classList.toggle("show", document.querySelector("header.nav").getBoundingClientRect().bottom < 0);
 addEventListener("scroll", showBar, { passive: true }); showBar();
 
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* Fill any placeholder that has a data-video path */
-document.querySelectorAll(".reel[data-video]").forEach(r => {
-  if (!r.dataset.video) return;
-  const v = document.createElement("video");
-  Object.assign(v, { src: r.dataset.video, muted: true, loop: true, playsInline: true, controls: true, autoplay: !calm });
-  r.replaceChildren(v);
+/* Videos show their thumbnail until played. The corner button plays, then opens full screen. */
+const videos = [...document.querySelectorAll(".reel video")];
+videos.forEach(v => {
+  const name = v.getAttribute("aria-label");
+  const btn = Object.assign(document.createElement("button"), { type: "button", className: "play" });
+  btn.setAttribute("aria-label", "Play " + name);
+  v.controls = false;
+  v.after(btn);
+  btn.addEventListener("click", () => {
+    if (!btn.classList.contains("full")) v.play();
+    else (v.requestFullscreen || v.webkitEnterFullscreen).call(v);
+  });
+  v.addEventListener("click", e => { if (!v.controls) { e.preventDefault(); v.play(); } });
+  const card = v.closest(".slot") || v.parentElement;
+  v.addEventListener("pause", () => card.classList.remove("playing"));
+  v.addEventListener("play", () => {
+    card.classList.add("playing");
+    videos.forEach(o => { if (o !== v) o.pause(); });
+    v.controls = true;
+    btn.classList.add("full");
+    btn.setAttribute("aria-label", "Full screen: " + name);
+  });
 });
 
 /* Darken the icon of the step being read */
