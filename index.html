@@ -83,6 +83,15 @@ section{padding-block:var(--pad)}
 /* full screen: show the whole vertical video instead of cropping it to the screen */
 .reel video:fullscreen{object-fit:contain;background:#000}
 .reel video:-webkit-full-screen{object-fit:contain;background:#000}
+.reel:fullscreen{aspect-ratio:auto;border:0;border-radius:0;outline:0;background:#000}
+.reel:-webkit-full-screen{aspect-ratio:auto;border:0;border-radius:0;outline:0;background:#000}
+.reel:fullscreen video{object-fit:contain}
+.reel:-webkit-full-screen video{object-fit:contain}
+.back{display:none;position:absolute;z-index:2;left:14px;top:calc(14px + env(safe-area-inset-top));min-height:44px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:var(--ink);font:500 16px var(--sans);cursor:pointer}
+.reel:fullscreen .back{display:block}
+.reel:-webkit-full-screen .back{display:block}
+.reel:fullscreen .play{display:none}
+.reel:-webkit-full-screen .play{display:none}
 .r1{background:linear-gradient(170deg,#c5e4ea,#f7d3dc)}
 .r2{background:linear-gradient(170deg,#fbc877,#f3a58e)}
 .r3{background:linear-gradient(170deg,#d8d0fa,#c4dca0)}
@@ -512,29 +521,76 @@ const bar = document.querySelector(".bar");
 const showBar = () => bar.classList.toggle("show", document.querySelector("header.nav").getBoundingClientRect().bottom < 0);
 addEventListener("scroll", showBar, { passive: true }); showBar();
 
-/* Videos show their thumbnail until played. The corner button plays, then opens full screen. */
+/* Videos show their thumbnail until played. The corner button plays, then opens full screen.
+   On phones the hero videos open full screen as soon as they are tapped. */
 const videos = [...document.querySelectorAll(".reel video")];
+const phone = matchMedia("(max-width:680px), (pointer:coarse) and (max-height:500px)");
+const fsElement = () => document.fullscreenElement || document.webkitFullscreenElement;
+const jumps = v => phone.matches && !!v.closest(".fan");
+
+/* The whole card goes full screen, so the Back button can sit on top of the video.
+   iPhones only allow their own video player, which has its own close button. */
+const openFull = v => {
+  const reel = v.parentElement, request = reel.requestFullscreen || reel.webkitRequestFullscreen;
+  if (request) { v.controls = true; request.call(reel); v.play(); }
+  else if (v.webkitEnterFullscreen) {
+    v.removeAttribute("playsinline");
+    v.play();
+    if (v.readyState) v.webkitEnterFullscreen();
+  } else { v.controls = true; v.play(); }
+};
+
 videos.forEach(v => {
   const name = v.getAttribute("aria-label");
-  const btn = Object.assign(document.createElement("button"), { type: "button", className: "play" });
-  btn.setAttribute("aria-label", "Play " + name);
+  const make = (className, label) => {
+    const b = Object.assign(document.createElement("button"), { type: "button", className });
+    b.setAttribute("aria-label", label);
+    return b;
+  };
+  const btn = make("play", "Play " + name);
+  const back = make("back", "Back to page");
+  back.textContent = "← Back";
   v.controls = false;
-  v.after(btn);
+  v.setAttribute("controlslist", "nofullscreen");
+  v.after(btn, back);
+
   btn.addEventListener("click", () => {
-    if (!btn.classList.contains("full")) v.play();
-    else (v.requestFullscreen || v.webkitEnterFullscreen).call(v);
+    if (jumps(v) || btn.classList.contains("full")) openFull(v);
+    else v.play();
   });
-  v.addEventListener("click", e => { if (!v.controls) { e.preventDefault(); v.play(); } });
+  back.addEventListener("click", () => (document.exitFullscreen || document.webkitExitFullscreen).call(document));
+  v.addEventListener("click", e => {
+    if (v.controls) return;
+    e.preventDefault();
+    if (jumps(v)) openFull(v); else v.play();
+  });
+
   const card = v.closest(".slot") || v.parentElement;
   v.addEventListener("pause", () => card.classList.remove("playing"));
   v.addEventListener("play", () => {
     card.classList.add("playing");
     videos.forEach(o => { if (o !== v) o.pause(); });
+    if (jumps(v)) return;
     v.controls = true;
     btn.classList.add("full");
     btn.setAttribute("aria-label", "Full screen: " + name);
   });
+  /* closing the iPhone player returns to the thumbnail card */
+  v.addEventListener("webkitendfullscreen", () => { v.setAttribute("playsinline", ""); if (jumps(v)) v.pause(); });
 });
+
+/* leaving full screen on a phone stops a hero video */
+let opened = null;
+const onFull = () => {
+  const now = fsElement();
+  if (!now && opened) {
+    const v = opened.querySelector("video");
+    if (v && jumps(v)) { v.pause(); v.controls = false; }
+  }
+  opened = now;
+};
+document.addEventListener("fullscreenchange", onFull);
+document.addEventListener("webkitfullscreenchange", onFull);
 
 /* Darken the icon of the step being read */
 const steps = [...document.querySelectorAll(".steps li")];
